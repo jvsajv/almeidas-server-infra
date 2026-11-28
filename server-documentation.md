@@ -81,6 +81,13 @@ O MongoDB é específico dessa aplicação e deve ser gerenciado no repo
 merece um plano separado de atualização; não deve ser trocada durante a migração
 para Terraform.
 
+### Vikunja do Rolê Iniciativa
+
+- Deployment Vikunja 2.8.0 no namespace `role-iniciativa`.
+- Terraform e state próprios no repositório privado `jvsajv/role-iniciativa-vikunja`.
+- SQLite e anexos em PV/PVC local com política `Retain`.
+- O Tailscale Serve recebe HTTPS na porta `9443` da tailnet e encaminha ao socket Unix `/var/lib/role-iniciativa-vikunja/http.sock`. URL `https://almeidas-server-1.tail257531.ts.net:9443/`.
+
 ## Fonte de verdade atual
 
 Os namespaces, workloads, Services, Ingresses e volumes das aplicações possuem
