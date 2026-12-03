@@ -88,6 +88,24 @@ para Terraform.
 - SQLite e anexos em PV/PVC local com política `Retain`.
 - O Tailscale Serve recebe HTTPS na porta `9443` da tailnet e encaminha ao proxy do tema pelo socket Unix `/run/vikunja-theme/http.sock`. O proxy encaminha a aplicação ao socket `/var/lib/role-iniciativa-vikunja/http.sock`. URL `https://almeidas-server-1.tail257531.ts.net:9443/`.
 
+### fstarco-painel
+
+- PWA do presidente da FSTARCO, no repo
+  [`jvsajv/fstarco-painel`](https://github.com/jvsajv/fstarco-painel), com state
+  Terraform próprio (`tfstate-default-fstarco-painel` em `kube-system`);
+- Deployment, Service, Ingress, NetworkPolicy e ConfigMaps `fstarco-app*` no
+  namespace `openbot`;
+- monta a PVC `openbot-data` (do `openbot-infra`) para ler a skill
+  `fstarco-agenda` e os dados da Secretaria; não tem volume próprio;
+- Secret `fstarco-app` criado fora do Terraform (senha fora do state);
+- exposição pública: rota `/fstarco` do Tailscale Funnel em
+  `almeidas-server-1.tail257531.ts.net`, apontando para
+  `http://127.0.0.1:80/fstarco` (Traefik). Motivo: o app precisa abrir no
+  celular do presidente, fora da tailnet. Proteção: senha com limite de
+  tentativas, cookie `HttpOnly`/`Secure`/`SameSite=Strict` e NetworkPolicy que
+  só aceita entrada do Traefik. Para remover:
+  `tailscale funnel --https=443 --set-path /fstarco off`.
+
 ## Fonte de verdade atual
 
 Os namespaces, workloads, Services, Ingresses e volumes das aplicações possuem
